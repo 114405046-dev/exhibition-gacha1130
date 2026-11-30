@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>展覽探索指南針｜扭蛋抽展</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background-color: #2b2623;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* 手機視窗外框 */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hand-png {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .btn-anim {
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-anim:hover {
+      transform: scale(1.06);
+    }
+
+    .btn-anim:active {
+      transform: scale(0.93);
+    }
+
+    /* ==================== 頁 1：首頁（自由座標舞台） ==================== */
+    #page1 {
+      background-color: #f4cfb2;
+      height: 100vh;
+      min-height: 720px;
+      overflow: hidden;
+    }
+
+    /* 1. 主視覺標題 LOGO */
+    .p1-logo {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84%;
+      max-width: 340px;
+      z-index: 5;
+    }
+
+    /* 2. 中間對話框背景圖 + HTML 文字 */
+    .p1-dialog-wrap {
+      position: absolute;
+      top: 31%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 365px;
+      z-index: 4;
+    }
+
+    .p1-dialog-text {
+      position: absolute;
+      inset: 8% 14% 22% 18%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #6a5543;
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+     /* 1. 把整體位置（top: 60%）與放大後的容器尺寸直接設在共同外框上 */
+     .p1-bottom-area {
+      position: absolute;
+     top: 84%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     width: 265px;   /* 對應你原本 240px × 110% 的視覺大小 */
+     height: 265px;
+     display: flex;
+     align-items: center;
+      justify-content: center;
+    }
+
+     /* 2. START 按鈕自動跟著外框停在中心點，維持在最上層 */
+     .p1-start-btn {
+      position: relative;
+      width: 72%;
+      z-index: 3;
+      }      
+
+      /* 3. 指針與底圖的共用容器：完整貼合外框中心 */
+     .p1-compass-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      }
+
+       /* 4. 指針與底圖都恢復標準置中，確保中心點與旋轉軸完全對齊 */
+     .p1-snpointer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+      transform-origin: center center;
+      animation: pointerSwing 2.6s ease-in-out infinite alternate;
+      }
+
+      .p1-snicon {
+      position: absolute;
+      top: 53%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      height: 120%;
+      object-fit: contain;
+      z-index: 1;
+      }
+
+    @keyframes pointerSwing {
+      0%   { transform: rotate(-25deg); }
+      50%  { transform: rotate(26deg); }
+      100% { transform: rotate(-16deg); }
+    }
+
+    /* ==================== 頁 2：LEVEL 1（自由座標舞台） ==================== */
+    #page2 {
+      background-color: #fdf6ec;
+      background-image: url('/static/images/page2_bm.png');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    .p2-title {
+      position: relative;
+      width: 84%;
+      max-width: 335px;
+      margin: 0 auto;
+      padding-top: 24px;
+      z-index: 5;
+    }
+
+    /* 中間 17 顆主題標籤 */
+    .p2-tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px 8px;
+      width: 92%;
+      margin: 18px auto 24px;
+      z-index: 4;
+    }
+
+    .p2-tag {
+      background-color: #fbf0e8;
+      border: 2.5px solid #fab04b;
+      color: #000000;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 18px 22px 19px 24px / 21px 18px 23px 19px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 2px 0 rgba(250, 176, 75, 0.25);
+    }
+
+    .p2-tag:hover {
+      transform: translateY(-1px);
+    }
+
+    .p2-tag.selected {
+      background-color: #fbd1a2;
+      transform: scale(1.03);
+    }
+
+    .p2-bottom-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      z-index: 3;
+    }
+
+    .p2-blue-btn {
+      width: 72%;
+      max-width: 275px;
+    }
+
+    .p2-start-btn {
+      width: 34%;
+      max-width: 135px;
+    }
+
+    /* 頁 2 未選標籤自訂彈出提示框 */
+    .p2-alert-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .p2-alert-overlay.show {
+      display: flex;
+    }
+
+    .p2-alert-box {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      background-color: #fcdfce;
+      border: 3.5px solid #fbf0e8;
+      border-radius: 22px 26px 20px 25px / 24px 20px 26px 21px;
+      padding: 42px 22px 28px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.22s ease-out;
+    }
+
+    .p2-alert-close {
+      position: absolute;
+      top: 11px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      background-color: #fbf0e8;
+      border: 2px solid #e6d5c8;
+      border-radius: 10px 13px 11px 12px;
+      color: #000000;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .p2-alert-text {
+      color: #000000;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    /* ==================== 頁 3：LEVEL 2 扭蛋機（自由座標舞台） ==================== */
+    #page3 {
+      background-color: #cfdde4;
+      height: 100vh;
+      min-height: 720px;
+      overflow: hidden;
+    }
+
+    .p3-title {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82%;
+      max-width: 325px;
+      z-index: 5;
+    }
+
+    /* 扭蛋機圖層疊合：page3_ball 在上層，page3_machine 在底層 */
+    .p3-gacha-stage {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 88%;
+      max-width: 350px;
+    }
+
+    .p3-machine {
+      position: relative;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .p3-ball-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    z-index: 4;
+    pointer-events: none;
+    }
+
+    /* 內層圖片填滿外框，專心做原地搖晃，不會影響置中 */
+   .p3-ball {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+   }
+
+   .p3-ball.shaking {
+   animation: gachaShakeBounce 0.36s ease-in-out infinite;
+   }
+
+    @keyframes gachaShakeBounce {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      20%  { transform: translate(-7px, -11px) rotate(-7deg); }
+      40%  { transform: translate(7px, -4px) rotate(6deg); }
+      60%  { transform: translate(-6px, -12px) rotate(-5deg); }
+      80%  { transform: translate(6px, -3px) rotate(7deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .p3-start-btn {
+      position: absolute;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64%;
+      max-width: 245px;
+      z-index: 3;
+    }
+
+    .p3-start-btn:hover {
+      transform: translateX(-50%) scale(1.06);
+    }
+
+    .p3-start-btn:active {
+      transform: translateX(-50%) scale(0.93);
+    }
+
+    /* 圖層 3-1：抽獎結果彈出視窗 */
+    .p3-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 52, 61, 0.52);
+      z-index: 900;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .p3-modal-overlay.show {
+      display: flex;
+    }
+
+    .p3-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 365px;
+      background-color: #cfdde4;
+      border: 4px solid #faffff;
+      border-radius: 24px 28px 22px 26px;
+      padding: 46px 18px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.86); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .p3-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      background-color: #95abb1;
+      border: 2px solid #7c959c;
+      border-radius: 10px 13px 11px 12px;
+      color: #62858f;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .p3-modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .tag-matched {
+      background-color: #708f96;
+      border: 2px solid #8da2a3;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 14px 17px 15px 16px;
+    }
+
+    .tag-other {
+      background-color: #80b8ca;
+      border: 2px solid #2d879f;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 16px 14px 17px 15px;
+    }
+
+    .p3-ex-card {
+      width: 100%;
+      cursor: pointer;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 4px solid #708f96;
+      background-color: #faffff;
+      transition: transform 0.18s ease;
+    }
+
+    .p3-ex-card:hover {
+      transform: scale(1.02);
+    }
+
+    .p3-ex-img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p3-ex-caption {
+      background-color: #708f96;
+      color: #faffff;
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* ==================== 頁 4：展覽介紹長頁 ==================== */
+    #page4 {
+      background-color: #f6efe4;
+      padding: 0 0 42px;
+    }
+
+    .p4-hero-img {
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 4px solid #cdbaa0;
+    }
+
+    .p4-body {
+      padding: 18px 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .p4-bar-item {
+      border-left: 5px solid #cdbaa0;
+      padding-left: 10px;
+      color: #6a5543;
+      line-height: 1.5;
+    }
+
+    .p4-sec2 {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p4-ex-title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .p4-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .p4-traffic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .traffic-toggle-btn {
+      background-color: #cdbaa0;
+      color: #6a5543;
+      border: none;
+      border-radius: 16px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .p4-traffic-detail {
+      display: none;
+      background-color: #efe4d3;
+      border: 1.5px solid #cdbaa0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #6a5543;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .p4-traffic-detail.open {
+      display: block;
+    }
+
+    .p4-traffic-detail p + p {
+      margin-top: 6px;
+    }
+
+    .p4-closed-note {
+      font-size: 12px;
+      color: #8c7560;
+    }
+
+    .p4-intro-box {
+      border: 2px solid #cdbaa0;
+      background-color: #fbf7f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #6a5543;
+      font-size: 14px;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .p4-official-bar {
+      background-color: #cdbaa0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #6a5543;
+    }
+
+    .p4-official-bar a {
+      color: #f0e0c8;
+      text-decoration: underline;
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    .p4-work-box {
+      border: 2px solid #cdbaa0;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #fbf7f0;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .p4-work-img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p4-work-footer {
+      background-color: #efe4d3;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #6a5543;
+      font-weight: 600;
+    }
+
+    .p4-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .p4-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background-color: #cdbaa0;
+      opacity: 0.45;
+      cursor: pointer;
+    }
+
+    .p4-dot.active {
+      opacity: 1;
+      background-color: #6a5543;
+    }
+
+    .p4-shop-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .p4-shop-photo-box {
+      border: 2.5px solid #cdbaa0;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #efe4d3;
+      min-height: 165px;
+    }
+
+    .p4-shop-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p4-shop-info-box {
+      border: 2.5px solid #cdbaa0;
+      border-radius: 14px;
+      background-color: #fbf7f0;
+      padding: 12px;
+      color: #6a5543;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p4-shop-name {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .p4-shop-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .p4-shop-map {
+      color: #6a5543;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      display: inline-block;
+    }
+
+    .p4-rec-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p4-rec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .p4-rec-tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-left: 4px;
+    }
+
+    .p4-rec-tag {
+      background-color: #cdbaa0;
+      color: #6a5543;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .p4-rec-card {
+      border: 2.5px solid #cdbaa0;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #fbf7f0;
+      transition: transform 0.16s ease;
+    }
+
+    .p4-rec-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .p4-rec-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p4-rec-title {
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6a5543;
+    }
+
+    .p4-bottom-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .p4-action-btn {
+      background-color: #cdbaa0;
+      color: #f0e0c8;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+
+    .p4-action-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ==================== 頁 1：首頁 ==================== -->
+    <section id="page1" class="page active">
+      <div class="p1-logo">
+        <img class="hand-png" src="/static/images/page1_logo.png" alt="主視覺標題 LOGO" />
+      </div>
+
+      <div class="p1-dialog-wrap">
+        <img class="hand-png" src="/static/images/page1_dialogbox.png" alt="對話框背景" />
+        <div class="p1-dialog-text">
+          不知道週末要去哪裡看展嗎？<br />
+          挑幾個你感興趣的關鍵字，<br />
+          轉動專屬你的藝術扭蛋機吧！
+        </div>
+      </div>
+
+      <div class="p1-bottom-area">
+        <button type="button" class="btn-anim p1-start-btn" onclick="goPage(2)">
+          <img class="hand-png" src="/static/images/page1_startbutton.png" alt="START" />
+        </button>
+
+        <div class="p1-compass-box">
+          <img class="p1-snpointer" src="/static/images/page1_snpointer.png" alt="指南針指針" />
+          <img class="p1-snicon" src="/static/images/page1_snicon.png" alt="指南針底圖" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁 2：LEVEL 1 ==================== -->
+    <section id="page2" class="page">
+      <div class="p2-title">
+        <img class="hand-png" src="/static/images/page2_title.png" alt="LEVEL 1 選擇喜歡的主題" />
+      </div>
+
+      <div id="p2TagCloud" class="p2-tag-cloud"></div>
+
+      <div class="p2-bottom-controls">
+        <button type="button" class="btn-anim p2-blue-btn" onclick="triggerDraw(true)">
+          <img class="hand-png" src="/static/images/page2_bluebutton.png" alt="我選不出來！" />
+        </button>
+
+        <button type="button" class="btn-anim p2-start-btn" onclick="triggerDraw(false)">
+          <img class="hand-png" src="/static/images/page2_startbutton.png" alt="開始抽獎" />
+        </button>
+      </div>
+    </section>
+
+    <!-- 頁 2 未選標籤自訂彈出提示框 -->
+    <div id="p2AlertModal" class="p2-alert-overlay">
+      <div class="p2-alert-box">
+        <button type="button" class="p2-alert-close" onclick="closeP2Alert()">✕</button>
+        <p class="p2-alert-text">
+          請先在畫面上至少選擇 1 個喜歡的主題標籤，<br />
+          或是直接按下藍色「我選不出來！」按鈕喔！
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== 頁 3：LEVEL 2 ==================== -->
+    <section id="page3" class="page">
+      <div class="p3-title">
+        <img class="hand-png" src="/static/images/page3_title.png" alt="LEVEL 2 開始抽獎" />
+      </div>
+
+      <div class="p3-gacha-stage">
+       <div class="p3-ball-wrap">
+         <img id="p3Ball" class="p3-ball" src="/static/images/page3_ball.png" alt="彩色扭蛋球" />
+       </div>
+       <img class="hand-png p3-machine" src="/static/images/page3_machine.png" alt="扭蛋機" />
+     </div>
+
+      <button type="button" class="btn-anim p3-start-btn" onclick="replayGacha()">
+        <img class="hand-png" src="/static/images/page3_startbutton.png" alt="重新抽選" />
+      </button>
+    </section>
+
+    <!-- 圖層 3-1：抽獎結果彈出視窗 -->
+    <div id="p3Modal" class="p3-modal-overlay">
+      <div class="p3-modal-box">
+        <button type="button" class="p3-modal-close" onclick="closeModal()">✕</button>
+        <div id="p3ModalTags" class="p3-modal-tags"></div>
+        <div class="p3-ex-card" onclick="goPage(4)">
+          <img id="p3ExImg" class="p3-ex-img" src="" alt="抽中展覽主視覺" />
+          <div id="p3ExTitle" class="p3-ex-caption"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 頁 4：展覽介紹長頁 ==================== -->
+    <section id="page4" class="page">
+      <img id="p4MainImg" class="p4-hero-img" src="" alt="展覽主視覺" />
+
+      <div class="p4-body">
+        <div class="p4-sec2">
+          <div id="p4ExName" class="p4-bar-item p4-ex-title"></div>
+
+          <div class="p4-meta-row">
+            <div id="p4Date" class="p4-bar-item"></div>
+            <div id="p4Price" class="p4-bar-item"></div>
+          </div>
+
+          <div class="p4-traffic-row">
+            <div class="p4-bar-item">交通方式</div>
+            <button type="button" class="traffic-toggle-btn" onclick="toggleTraffic()">展開閱讀 ▾</button>
+          </div>
+
+          <div id="p4TrafficDetail" class="p4-traffic-detail"></div>
+
+          <div class="p4-closed-note">※ 部分館方每週一固定休館</div>
+        </div>
+
+        <div id="p4Intro" class="p4-intro-box"></div>
+
+        <div id="p4OfficialBar" class="p4-official-bar">
+          <span>官網連結：</span>
+          <a id="p4OfficialLink" href="#" target="_blank" rel="noopener"></a>
+        </div>
+
+        <div id="p4WorkSection" class="p4-work-box" onclick="nextWorkPhoto()">
+          <img id="p4WorkImg" class="p4-work-img" src="" alt="展品照片" />
+          <div class="p4-work-footer">
+            <span>點擊圖片切換下一張展品照</span>
+            <div id="p4WorkDots" class="p4-dots"></div>
+          </div>
+        </div>
+
+        <div class="p4-shop-grid">
+          <div class="p4-shop-photo-box">
+            <img id="p4ShopImg" src="" alt="附近小店照片" />
+          </div>
+          <div class="p4-shop-info-box">
+            <div>
+              <div id="p4ShopName" class="p4-shop-name"></div>
+              <p id="p4ShopDesc" class="p4-shop-desc" style="margin-top: 6px;"></p>
+            </div>
+            <a id="p4ShopMap" class="p4-shop-map" href="#" target="_blank" rel="noopener">📍 查看 Google Map</a>
+          </div>
+        </div>
+
+        <div id="p4RecSection" class="p4-rec-section">
+          <div class="p4-rec-header">
+            <div class="p4-bar-item">其他推薦</div>
+            <div class="p4-bar-item">
+              因為你選了：<span id="p4RecTags" class="p4-rec-tags"></span>
+            </div>
+          </div>
+
+          <div id="p4RecBtn" class="p4-rec-card">
+            <img id="p4RecImg" src="" alt="其他推薦展覽" />
+            <div id="p4RecTitle" class="p4-rec-title"></div>
+          </div>
+        </div>
+
+        <div class="p4-bottom-actions">
+          <button type="button" class="p4-action-btn" onclick="goPage(2)">再選一次</button>
+          <button type="button" class="p4-action-btn" onclick="copyHomeLink()">分享給朋友</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const ALL_EXHIBITIONS = {{ exhibitions | tojson }};
+
+    const TAGS_17 = [
+      "攝影", "社會對話", "聲音與音樂", "古典美術",
+      "錄像作品", "當代藝術", "藝術類獎項", "沉浸式體驗",
+      "工藝品", "文學", "科學知識", "台灣文化",
+      "歷史與政治", "台灣藝術家", "親子與兒童", "空間藝術",
+      "互動裝置"
+    ];
+
+    let selectedTags = new Set();
+    let lastIsRandomAll = false;
+    let currentEx = null;
+    let workPhotos = [];
+    let currentWorkIdx = 0;
+
+    const p2TagCloud = document.getElementById("p2TagCloud");
+    TAGS_17.forEach(tag => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "p2-tag";
+      btn.innerText = tag;
+      btn.onclick = () => {
+        if (selectedTags.has(tag)) {
+          selectedTags.delete(tag);
+          btn.classList.remove("selected");
+        } else {
+          selectedTags.add(tag);
+          btn.classList.add("selected");
+        }
+      };
+      p2TagCloud.appendChild(btn);
+    });
+
+    function goPage(num) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page" + num).classList.add("active");
+      window.scrollTo(0, 0);
+      if (num === 4 && currentEx) {
+        closeModal();
+        renderPage4(currentEx);
+      }
+    }
+
+    function openP2Alert() {
+      document.getElementById("p2AlertModal").classList.add("show");
+    }
+
+    function closeP2Alert() {
+      document.getElementById("p2AlertModal").classList.remove("show");
+    }
+
+    function triggerDraw(isRandomAll) {
+      if (!isRandomAll && selectedTags.size === 0) {
+        openP2Alert();
+        return;
+      }
+      lastIsRandomAll = isRandomAll;
+      goPage(3);
+      runGachaSequence(isRandomAll);
+    }
+
+    function replayGacha() {
+      closeModal();
+      runGachaSequence(lastIsRandomAll);
+    }
+
+    async function runGachaSequence(isRandomAll) {
+      const ball = document.getElementById("p3Ball");
+      if (ball) ball.classList.add("shaking");
+
+      const res = await fetch("/draw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tags: isRandomAll ? [] : Array.from(selectedTags) })
+      });
+      const data = await res.json();
+      currentEx = data.picked;
+
+      setTimeout(() => {
+        if (ball) ball.classList.remove("shaking");
+        openResultModal(currentEx);
+      }, 1250);
+    }
+
+    function openResultModal(ex) {
+      const tagsContainer = document.getElementById("p3ModalTags");
+      tagsContainer.innerHTML = "";
+
+      const exTags = String(ex["主題標籤"] || "")
+        .split(",")
+        .map(t => t.trim())
+        .filter(Boolean);
+
+      const matched = exTags.filter(t => selectedTags.has(t)).slice(0, 3);
+      const others = exTags.filter(t => !selectedTags.has(t)).slice(0, Math.max(1, 4 - matched.length));
+      const displayTags = [...matched, ...others].slice(0, 4);
+
+      displayTags.forEach(t => {
+        const span = document.createElement("span");
+        span.className = selectedTags.has(t) ? "tag-matched" : "tag-other";
+        span.innerText = t;
+        tagsContainer.appendChild(span);
+      });
+
+      const imgEl = document.getElementById("p3ExImg");
+      imgEl.src = `/static/images/${ex.main_img}`;
+      imgEl.onerror = () => {
+        imgEl.src = makeFallbackSvg(ex.main_img, "#eef4f7", "#62858f");
+      };
+
+      document.getElementById("p3ExTitle").innerText = `${ex["展覽名稱"]}｜點擊查看介紹`;
+      document.getElementById("p3Modal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("p3Modal").classList.remove("show");
+    }
+
+    function makeFallbackSvg(text, bg, fg) {
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220'><rect width='100%' height='100%' fill='${bg}'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='${fg}' font-size='15'>${text}</text></svg>`
+      );
+    }
+
+    function renderPage4(ex) {
+      const p4MainImg = document.getElementById("p4MainImg");
+      p4MainImg.src = `/static/images/${ex.main_img}`;
+      p4MainImg.onerror = () => {
+        p4MainImg.src = makeFallbackSvg(`主視覺：${ex.main_img}`, "#e8dccb", "#6a5543");
+      };
+
+      document.getElementById("p4ExName").innerText = ex["展覽名稱"] || "未命名展覽";
+      const start = ex["開始日期"] || "常設展出";
+      const end = ex["結束日期"] || "長期開放";
+      document.getElementById("p4Date").innerText = `展期：${start} ~ ${end}`;
+
+      const rawPrice = String(ex["門票價"] || "").trim();
+      const priceText = (rawPrice === "0" || rawPrice === "0元" || rawPrice === "") ? "免費入場" : rawPrice;
+      document.getElementById("p4Price").innerText = `票價：${priceText}`;
+
+      const detailBox = document.getElementById("p4TrafficDetail");
+      detailBox.classList.remove("open");
+      document.querySelector(".traffic-toggle-btn").innerText = "展開閱讀 ▾";
+
+      const trafficLines = [];
+      if (ex["捷運"]) trafficLines.push(`<p><strong>捷運：</strong>${ex["捷運"]}</p>`);
+      if (ex["公車"]) trafficLines.push(`<p><strong>公車：</strong>${ex["公車"]}</p>`);
+      if (ex["Ubike停靠站"]) trafficLines.push(`<p><strong>Ubike停靠站：</strong>${ex["Ubike停靠站"]}</p>`);
+      if (ex["停車場"]) trafficLines.push(`<p><strong>停車場：</strong>${ex["停車場"]}</p>`);
+      detailBox.innerHTML = trafficLines.length > 0 ? trafficLines.join("") : "<p>請參考館方官網交通資訊。</p>";
+
+      document.getElementById("p4Intro").innerText = ex["展覽簡介"] || "（展覽簡介待補齊）";
+
+      const url = String(ex["官網連結"] || "").trim();
+      const bar = document.getElementById("p4OfficialBar");
+      if (url) {
+        bar.style.display = "flex";
+        const link = document.getElementById("p4OfficialLink");
+        link.href = url;
+        link.innerText = url;
+      } else {
+        bar.style.display = "none";
+      }
+
+      const workSection = document.getElementById("p4WorkSection");
+      const rawWorks = Array.isArray(ex.work_imgs) ? ex.work_imgs : [];
+      if (rawWorks.length > 0) {
+        workSection.style.display = "block";
+        workPhotos = rawWorks;
+        currentWorkIdx = 0;
+        renderWorkCarousel();
+      } else {
+        workSection.style.display = "none";
+      }
+
+      const shopName = ex["週邊小店推薦"] || "周邊散步小店";
+      const shopDesc = ex["小店推薦簡短介紹"] || "（小店介紹待補齊）";
+      const shopMap = String(ex["小店map連結"] || "").trim() || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shopName)}`;
+
+      document.getElementById("p4ShopName").innerText = shopName;
+      document.getElementById("p4ShopDesc").innerText = shopDesc;
+      document.getElementById("p4ShopMap").href = shopMap;
+
+      const shopFile = (Array.isArray(ex.shop_imgs) && ex.shop_imgs.length > 0)
+        ? ex.shop_imgs[0]
+        : `shop${ex.ex_code}.jpg`;
+      const shopImg = document.getElementById("p4ShopImg");
+      shopImg.src = `/static/images/${shopFile}`;
+      shopImg.onerror = () => {
+        shopImg.src = makeFallbackSvg(shopFile, "#e8dccb", "#6a5543");
+      };
+
+      const recTagsBox = document.getElementById("p4RecTags");
+      recTagsBox.innerHTML = "";
+      const refTags = selectedTags.size > 0
+        ? Array.from(selectedTags)
+        : String(ex["主題標籤"] || "").split(",").map(s => s.trim()).filter(Boolean);
+
+      refTags.slice(0, 4).forEach(t => {
+        const sp = document.createElement("span");
+        sp.className = "p4-rec-tag";
+        sp.innerText = t;
+        recTagsBox.appendChild(sp);
+      });
+
+      const refSet = new Set(refTags);
+      const candidates = ALL_EXHIBITIONS.filter(item => {
+        if (item["展覽名稱"] === ex["展覽名稱"]) return false;
+        const itemTags = String(item["主題標籤"] || "").split(",").map(s => s.trim());
+        return itemTags.some(t => refSet.has(t));
+      });
+      const secondPick = candidates.length > 0
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : ALL_EXHIBITIONS.find(item => item["展覽名稱"] !== ex["展覽名稱"]);
+
+      const recSection = document.getElementById("p4RecSection");
+      if (secondPick) {
+        recSection.style.display = "block";
+        const recImg = document.getElementById("p4RecImg");
+        recImg.src = `/static/images/${secondPick.main_img}`;
+        recImg.onerror = () => {
+          recImg.src = makeFallbackSvg(secondPick.main_img, "#e8dccb", "#6a5543");
+        };
+        document.getElementById("p4RecTitle").innerText = secondPick["展覽名稱"];
+        document.getElementById("p4RecBtn").onclick = () => {
+          currentEx = secondPick;
+          renderPage4(secondPick);
+          window.scrollTo(0, 0);
+        };
+      } else {
+        recSection.style.display = "none";
+      }
+    }
+
+    function toggleTraffic() {
+      const box = document.getElementById("p4TrafficDetail");
+      const btn = document.querySelector(".traffic-toggle-btn");
+      box.classList.toggle("open");
+      btn.innerText = box.classList.contains("open") ? "收合交通 ▴" : "展開閱讀 ▾";
+    }
+
+    function renderWorkCarousel() {
+      const img = document.getElementById("p4WorkImg");
+      const file = workPhotos[currentWorkIdx];
+      img.src = `/static/images/${file}`;
+      img.onerror = () => {
+        img.src = makeFallbackSvg(`展品照：${file}`, "#e8dccb", "#6a5543");
+      };
+
+      const dotsBox = document.getElementById("p4WorkDots");
+      dotsBox.innerHTML = "";
+      workPhotos.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "p4-dot" + (idx === currentWorkIdx ? " active" : "");
+        dot.onclick = (e) => {
+          e.stopPropagation();
+          currentWorkIdx = idx;
+          renderWorkCarousel();
+        };
+        dotsBox.appendChild(dot);
+      });
+    }
+
+    function nextWorkPhoto() {
+      if (workPhotos.length <= 1) return;
+      currentWorkIdx = (currentWorkIdx + 1) % workPhotos.length;
+      renderWorkCarousel();
+    }
+
+    function copyHomeLink() {
+      const homeUrl = window.location.origin + "/";
+      navigator.clipboard.writeText(homeUrl).then(() => {
+        alert("已複製本網頁首頁連結：\n" + homeUrl);
+      });
+    }
+  </script>
+</body>
+</html>
